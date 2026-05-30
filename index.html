@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딸왕의 분노 - 논산 딸기 축제</title>
+    <style>
+        /* 기본 스타일 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 배경에서 떨어지는 딸기 컨테이너 */
+        .falling-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* 떨어지는 딸기 오브젝트 스타일 */
+        .falling-strawberry {
+            position: absolute;
+            top: -150px;
+            fill: #E63946;
+            opacity: 0.14;
+            filter: drop-shadow(0 8px 12px rgba(230, 57, 70, 0.15));
+            animation: fallDown linear infinite;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.14;
+            }
+            90% {
+                opacity: 0.14;
+            }
+            100% {
+                transform: translateY(125vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 메인 콘텐츠 레이어 */
+        .wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 헤더 스타일 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(230, 57, 70, 0.1);
+            padding: 15px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #E63946;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slogan {
+            font-size: 0.95rem;
+            color: #e63946;
+            font-weight: 700;
+            background-color: #FFE3E5;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .header-free-badge {
+            background-color: #E63946;
+            color: #ffffff;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border-radius: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        /* 히어로 섹션 스타일 (축제 홍보 메인) */
+        .hero {
+            padding: 220px 20px 100px 20px;
+            background: linear-gradient(180deg, rgba(255, 235, 236, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #E63946;
+            color: #ffffff;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            color: #111111;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #E63946 0%, #ff6b76 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            margin-bottom: 45px;
+            word-break: keep-all;
+            font-weight: 500;
+        }
+
+        /* 메인 버튼 그룹 */
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            min-width: 240px;
+            height: 60px;
+        }
+
+        .cta-primary {
+            background-color: #E63946;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary:hover {
+            background-color: #cc2f3b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.45);
+        }
+
+        .check-icon {
+            display: none;
+            font-size: 1.1rem;
+            animation: popCheck 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .cta-tertiary {
+            background-color: #2A9D8F;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(42, 157, 143, 0.25);
+        }
+
+        .cta-tertiary:hover {
+            background-color: #218074;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(42, 157, 143, 0.35);
+        }
+
+        /* 축제 요약 정보 바 */
+        .festival-info-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.05);
+            border: 1px solid #FFE3E5;
+        }
+
+        .info-item {
+            text-align: left;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #888888;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: #111111;
+            font-weight: 700;
+        }
+
+        /* 섹션 공통 타이틀 스타일 */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: #111111;
+        }
+        
+        .section-title span {
+            color: #E63946;
+        }
+
+        /* 특징 및 축제 프로그램 섹션 */
+        .features {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(238, 238, 238, 0.7);
+            border-radius: 24px;
+            padding: 45px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.1);
+            border-color: rgba(230, 57, 70, 0.3);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .card-content-wrap {
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.15);
+        }
+
+        .card h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #111111;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #666666;
+            word-break: keep-all;
+            line-height: 1.65;
+        }
+
+        .card-info-tag {
+            display: block;
+            background-color: #FFE3E5;
+            color: #E63946;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* 논산 딸기 품종 소개 탭 메뉴 섹션 스타일 */
+        .strawberry-variety {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            background-color: #f1f3f5;
+            color: #495057;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        /* 선택된 탭 스타일: 빨강 배경 */
+        .tab-btn.active {
+            background-color: #E63946;
+            color: #ffffff;
+            border-color: #E63946;
+            box-shadow: 0 6px 15px rgba(230, 57, 70, 0.25);
+        }
+
+        /* 내용 영역 스타일: 흰색 카드 */
+        .tab-content-wrapper {
+            background-color: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+            min-height: 220px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.45s ease forwards;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #f8f9fa;
+            padding-bottom: 12px;
+        }
+
+        .panel-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #111111;
+        }
+
+        .panel-badge {
+            background-color: #FFE3E5;
+            color: #E63946;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .panel-desc {
+            font-size: 1.05rem;
+            color: #555555;
+            word-break: keep-all;
+            line-height: 1.75;
+        }
+
+        /* 논산 딸기 농장 카드 갤러리 섹션 */
+        .farm-gallery {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .farm-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .farm-card {
+            background-color: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 20px;
+            padding: 35px 28px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .farm-card:hover {
+            transform: translateY(-6px);
+            border-color: #E63946;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.12);
+        }
+
+        .farm-header {
+            margin-bottom: 20px;
+        }
+
+        .farm-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #111111;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            word-break: keep-all;
+        }
+
+        .farm-address {
+            font-size: 0.9rem;
+            color: #777777;
+            font-weight: 500;
+            word-break: keep-all;
+        }
+
+        .farm-details {
+            border-top: 1px dashed #eeeeee;
+            border-bottom: 1px dashed #eeeeee;
+            padding: 15px 0;
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            width: 80px;
+            color: #888888;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #333333;
+            font-weight: 700;
+        }
+
+        .farm-reserve-btn {
+            display: block;
+            width: 100%;
+            background-color: #f8f9fa;
+            color: #555555;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s ease;
+        }
+
+        .farm-card:hover .farm-reserve-btn {
+            background-color: #E63946;
+            color: #ffffff;
+            border-color: #E63946;
+        }
+
+        /* 논산 딸기 시즌 캘린더 섹션 스타일 */
+        .season-calendar {
+            padding: 60px 20px 140px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .calendar-card {
+            background-color: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-month {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+
+        .calendar-status {
+            display: inline-block;
+            background-color: #f1f3f5;
+            color: #495057;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .calendar-desc {
+            font-size: 0.95rem;
+            color: #666666;
+            word-break: keep-all;
+        }
+
+        /* JavaScript 실시간 현재 달 활성화 하이라이트 클래스 */
+        .calendar-card.active {
+            border-color: #E63946;
+            background-color: #FFF3F4;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .calendar-card.active .calendar-month {
+            color: #E63946;
+        }
+
+        .calendar-card.active .calendar-status {
+            background-color: #E63946;
+            color: #ffffff;
+        }
+
+        /* 현재 달 배지 알림 */
+        .current-badge {
+            display: none;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2A9D8F;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: -0.3px;
+            box-shadow: 0 4px 8px rgba(42, 157, 143, 0.2);
+        }
+
+        .calendar-card.active .current-badge {
+            display: block;
+        }
+
+        /* 푸터 스타일 */
+        footer {
+            background-color: rgba(248, 249, 250, 0.95);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid #eeeeee;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #333333;
+            margin-bottom: 12px;
+        }
+
+        .footer-contact {
+            font-size: 0.9rem;
+            color: #777777;
+        }
+
+        /* 모바일 반응형 스타일 */
+        @media (max-width: 1024px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero {
+                padding: 240px 20px 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 35px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 10px;
+                padding: 0 20px;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 15px;
+                min-width: 100%;
+            }
+
+            .festival-info-bar {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .info-item {
+                text-align: center;
+            }
+
+            .features-grid, .farm-grid, .calendar-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .card, .farm-card, .calendar-card {
+                padding: 35px 20px;
+            }
+
+            .tab-menu {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .tab-content-wrapper {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="falling-background" id="strawberryBg"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="header-container">
+                <a href="#" class="logo">🍓 딸왕의 분노</a>
+                <div class="header-nav">
+                    <span class="slogan">🔥 딸왕의 분노를 막아라!</span>
+                    <span class="header-free-badge">전석 무료 입장</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-badge">NONSAN STRAWBERRY FESTIVAL</div>
+                <h1>새콤달콤함이 쏟아진다!<br><span>2026 논산 딸기 축제</span> 개막</h1>
+                <p>대한민국 딸기의 중심지 논산에서 펼쳐지는 가장 붉고 화려한 축제! 누구나 자유롭게 참여하고 즐길 수 있는 전석 무료 개방형 행사입니다. 최고 품질 설향 딸기의 깊은 풍미와 다채로운 프로그램을 직접 경험해보세요.</p>
+                
+                <div class="cta-group">
+                    <button class="cta-button cta-primary" id="infoBtn">
+                        <span id="btnText">축제 일정 안내받기 ✉️</span>
+                        <span class="check-icon" id="checkIcon">✅ 신청 완료!</span>
+                    </button>
+                    <a href="https://map.naver.com/p/search/%EB%85%BC%EC%82%B0%1B%EB%AF%BC%EA%B0%80%EC%A1%B1%EA%B3%B5%EC%9B%90" target="_blank" class="cta-button cta-tertiary" id="mapBtn">찾아오시는 길 📍</a>
+                </div>
+
+                <div class="festival-info-bar">
+                    <div class="info-item">
+                        <div class="info-label">축제 기간</div>
+                        <div class="info-value">2026. 03. 18(수) ~ 03. 22(일)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">개막 장소</div>
+                        <div class="info-value">논산 시민가족공원 일원</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">입장 요금</div>
+                        <div class="info-value" style="color: #E63946;">무료 입장 (자유 관람)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2 class="section-title">딸왕이 선사하는 <span>축제 프로그램</span></h2>
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-content-wrap">
+                        <span class="card-icon">🚜</span>
+                        <h3>청정 농가 수확 체험</h3>
+                        <p>논산의 깨끗한 농가에 직접 방문해 새벽 이슬을 맞고 자란 신선한 명품 설향 딸기를 직접 따고 맛보는 오감 만족 체험 프로그램입니다.</p>
+                    </div>
+                    <span class="card-info-tag">현장 상시 참여 (무료)</span>
+                </div>
+                <div class="card">
+                    <div class="card-content-wrap">
+                        <span class="card-icon">🍓</span>
+                        <h3>딸왕의 디저트 카니발</h3>
+                        <p>논산 딸기가 듬뿍 들어간 대형 딸기잼 만들기 퍼포먼스부터 베이커리, 생딸기 디저트까지 다채로운 미식을 한곳에서 맛볼 수 있습니다.</p>
+                    </div>
+                    <span class="card-info-tag">자유 관람 및 시식 제공</span>
+                </div>
+                <div class="card">
+                    <div class="card-content-wrap">
+                        <span class="card-icon">👑</span>
+                        <h3>산지직송 현장 마켓</h3>
+                        <p>오랜 재배 노하우와 철저한 품질 관리로 탄생한 논산 딸기! 축제 현장에서만 만날 수 있는 산지직송 특별 할인 혜택을 놓치지 마세요.</p>
+                    </div>
+                    <span class="card-info-tag">최고 품질 설향 산지직송</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="strawberry-variety">
+            <h2 class="section-title">논산 대표 <span>딸기 품종 소개</span></h2>
+            
+            <div class="tab-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'sulhyang')">설향 🍓</button>
+                <button class="tab-btn" onclick="openTab(event, 'jukhyang')">죽향 👑</button>
+                <button class="tab-btn" onclick="openTab(event, 'geumsil')">금실 ✨</button>
+            </div>
+
+            <div class="tab-content-wrapper">
+                <div id="sulhyang" class="tab-panel active">
+                    <div class="panel-header">
+                        <h3 class="panel-title">설향 (雪香)</h3>
+                        <span class="panel-badge">국내 생산량 85%</span>
+                    </div>
+                    <p class="panel-desc">‘눈 속에서 피어난 향기로운 딸기’라는 뜻을 가진 대한민국 대표 품종입니다. 과즙이 매우 풍부하며 상큼하고 달콤한 맛이 일품입니다. 병충해에 강하고 생산성이 뛰어나 논산 농가의 사랑을 듬뿍 받고 있습니다.</p>
+                </div>
+
+                <div id="jukhyang" class="tab-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">죽향 (竹香)</h3>
+                        <span class="panel-badge">진한 프리미엄 향기</span>
+                    </div>
+                    <p class="panel-desc">대나무의 고장 부근에서 탄생하여 맑고 진한 딸기향을 풍기는 명품 품종입니다. 당도와 산도의 밸런스가 완벽하여 깊은 풍미를 자랑하며, 아삭하고 탄력 있는 독보적인 식감으로 고급 디저트 시장에서 각광받고 있습니다.</p>
+                </div>
+
+                <div id="geumsil" class="tab-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">금실 (金實)</h3>
+                        <span class="panel-badge">단단하고 새콤달콤</span>
+                    </div>
+                    <p class="panel-desc">‘금빛 결실’을 의미하는 프리미엄 딸기로, 과육이 매우 단단하고 치밀하여 씹는 맛이 뛰어납니다. 복숭아 향이 은은하게 감도는 특유의 새콤달콤한 맛을 지니고 있으며, 저장성이 탁월하여 전 세계로 수출되는 자랑스러운 품종입니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="farm-gallery">
+            <h2 class="section-title">연계 <span>딸기 농장 안내</span></h2>
+            <div class="farm-grid">
+                <div class="farm-card">
+                    <div class="farm-header">
+                        <div class="farm-name">🧑‍🌾 베릴리 berily 딸기체험 농장</div>
+                        <div class="farm-address">충남 논산시 노성면 노성로 340-33</div>
+                    </div>
+                    <div class="farm-details">
+                        <div class="detail-row">
+                            <div class="detail-label">운영유형</div>
+                            <div class="detail-value">농장 수확체험</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">운영시간</div>
+                            <div class="detail-value">예약 타임별 운영</div>
+                        </div>
+                    </div>
+                    <a href="https://map.naver.com/p/search/%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5/place/1793327538?c=15.00,0,0,0,dh&placePath=/home?bk_query=%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5&entry=pll&from=map&fromPanelNum=2&timestamp=202605301219&locale=ko&svcName=map_pcv5&searchText=%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5" target="_blank" class="farm-reserve-btn">예약하기 📅</a>
+                </div>
+
+                <div class="farm-card">
+                    <div class="farm-header">
+                        <div class="farm-name">🚛 온누리 딸기 농장(부적)</div>
+                        <div class="farm-address">충남 논산시 부적면 부적로 391</div>
+                    </div>
+                    <div class="farm-details">
+                        <div class="detail-row">
+                            <div class="detail-label">운영유형</div>
+                            <div class="detail-value">산지 직판 전용</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">운영시간</div>
+                            <div class="detail-value">평일 10:00 ~ 18:00</div>
+                        </div>
+                    </div>
+                    <a href="https://map.naver.com/p/search/%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5/place/1121505083?placePath=/home?bk_query=%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5&entry=pll&from=map&fromNxList=true&fromPanelNum=2&timestamp=202605301216&locale=ko&svcName=map_pcv5&searchText=%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5&searchType=place&c=15.00,0,0,0,dh" target="_blank" class="farm-reserve-btn">예약하기 📅</a>
+                </div>
+
+                <div class="farm-card">
+                    <div class="farm-header">
+                        <div class="farm-name">☕ 선샤인 딸기 농장</div>
+                        <div class="farm-address">충남 논산시 연무읍 안심로134번길 21-1</div>
+                    </div>
+                    <div class="farm-details">
+                        <div class="detail-row">
+                            <div class="detail-label">운영유형</div>
+                            <div class="detail-value">도심형 카페+체험</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">운영시간</div>
+                            <div class="detail-value">매일 상시 운영</div>
+                        </div>
+                    </div>
+                    <a href="https://map.naver.com/p/search/%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5/place/1087862088?placePath=?bk_query=%EB%85%BC%EC%82%B0%20%EB%94%B8%EA%B8%B0%20%EB%86%8D%EC%9E%A5&entry=pll&from=nx&fromNxList=true&searchType=place&c=15.00,0,0,0,dh" target="_blank" class="farm-reserve-btn">예약하기 📅</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="season-calendar">
+            <h2 class="section-title">논산 딸기 <span>시즌 캘린더</span></h2>
+            <div class="calendar-grid">
+                <div class="calendar-card" data-months="11">
+                    <div class="current-badge">NOW</div>
+                    <div class="calendar-month">11월</div>
+                    <div class="calendar-status">정식 (밭갈이 및 심기)</div>
+                    <div class="calendar-desc">정성스레 딸기 모종을 심고 다가올 대풍년을 준비하는 시작의 계절입니다.</div>
+                </div>
+
+                <div class="calendar-card" data-months="12,1">
+                    <div class="current-badge">NOW</div>
+                    <div class="calendar-month">12월 ~ 1월</div>
+                    <div class="calendar-status">초기 출하</div>
+                    <div class="calendar-desc">겨울철 매서운 추위를 뚫고 첫 결실을 맺은 귀한 초겨울 딸기가 시장에 첫선을 보입니다.</div>
+                </div>
+
+                <div class="calendar-card" data-months="2,3">
+                    <div class="current-badge">NOW</div>
+                    <div class="calendar-month">2월 ~ 3월</div>
+                    <div class="calendar-status">최성수기 · 명품 설향</div>
+                    <div class="calendar-desc">당도와 과육의 단단함이 정점에 이르는 시기이며, 대규모 논산 딸기 축제가 화려하게 개최됩니다!</div>
+                </div>
+
+                <div class="calendar-card" data-months="4,5">
+                    <div class="current-badge">NOW</div>
+                    <div class="calendar-month">4월 ~ 5월</div>
+                    <div class="calendar-status">시즌 마무리</div>
+                    <div class="calendar-desc">봄 햇살 아래 마지막 수확을 진행하며, 당도가 높은 딸기를 이용한 잼 가공이 활발해집니다.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-logo">🍓 논산 딸기 축제 X 딸왕의 분노</div>
+                <div class="footer-contact">
+                    <p>이메일: festival@nonsan-strawberry.com | 축제 종합안내: 1588-XXXX</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem; color: #aaaaaa;">&copy; 2026 논산딸기축제 & 딸왕의 분노. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 일정 안내받기 버튼 클릭 시 '체크표시 뿅' 구현
+        document.getElementById('infoBtn').addEventListener('click', function() {
+            const btnText = document.getElementById('btnText');
+            const checkIcon = document.getElementById('checkIcon');
+            
+            btnText.style.display = 'none';
+            checkIcon.style.display = 'inline-block';
+            
+            this.style.pointerEvents = 'none';
+            this.style.backgroundColor = '#2A9D8F'; 
+            this.style.boxShadow = 'none';
+        });
+
+        // 품종 소개 탭 메뉴 전환 JavaScript 함수
+        function openTab(evt, varietyName) {
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            tabPanels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(varietyName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // JavaScript 실시간 현재 달 자동 하이라이트 시스템
+        function highlightCurrentSeason() {
+            const currentMonth = new Date().getMonth() + 1;
+            const calendarCards = document.querySelectorAll('.calendar-card');
+
+            calendarCards.forEach(card => {
+                const targetMonths = card.getAttribute('data-months').split(',').map(Number);
+                
+                if (targetMonths.includes(currentMonth)) {
+                    card.classList.add('active');
+                }
+            });
+        }
+
+        // 배경에서 아래로 떨어지는 대형 딸기 비 효과 생성 함수
+        function createFallingStrawberries() {
+            const container = document.getElementById('strawberryBg');
+            const strawberryCount = 14; 
+
+            const accurateStrawberryPath = `M12,24 C10.2,24 1.5,15.8 0.3,12 C-0.5,9.5 0.3,6 2.5,4 C4.2,2.5 7.5,2.8 9.5,3.5 C10.5,1.5 11.5,0 12,0 C12.5,0 13.5,1.5 14.5,3.5 C16.5,2.8 19.8,2.5 21.5,4 C23.7,6 24.5,9.5 23.7,12 C22.5,15.8 13.8,24 12,24 Z M12,2 C11.2,3.5 9,6.2 7,6.5 C8.5,6.8 10.5,6 12,8 C13.5,6 15.5,6.8 17,6.5 C15,6.2 12.8,3.5 12,2 Z`;
+
+            for (let i = 0; i < strawberryCount; i++) {
+                const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 24 24");
+                svg.classList.add("falling-strawberry");
+
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", accurateStrawberryPath);
+                svg.appendChild(path);
+
+                const size = Math.random() * 60 + 65;
+                svg.style.width = `${size}px`;
+                svg.style.height = `${size}px`;
+                svg.style.left = `${Math.random() * 92}%`;
+
+                const duration = Math.random() * 10 + 14; 
+                const delay = Math.random() * -25; 
+                svg.style.animationDuration = `${duration}s`;
+                svg.style.animationDelay = `${delay}s`;
+
+                container.appendChild(svg);
+            }
+        }
+
+        // 페이지가 준비되면 스크립트 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            createFallingStrawberries();
+            highlightCurrentSeason();
+        });
+    </script>
+</body>
+</html>
